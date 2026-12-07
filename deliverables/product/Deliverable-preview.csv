@@ -1,4 +1,6 @@
 ﻿Example,Initial observation,Decision,Review note
+Felt hat,One dark mark on textured felt,LOCAL RETOUCH,The spot was repaired in a fixed area. The white-background export stayed pixel-identical outside that area.
+Reference color trial,Same product and camera under different lighting,REVIEW SAMPLE,Compare the corrected crop with its photographed reference. Hold images with strong shadows or uncertain color.
 Product set,Blue box and part of the white bag missing,LISTING CANDIDATE,The rework restored both visible regions.
 Tool case,Background retained in the lower handle opening,CHECK EDGE,The local edit cleared the opening and preserved protected alpha. Check for a visible fringe at export size.
 Hanging organizer,Thin top attachment difficult to isolate,HOLD,The comparison did not confirm the attachment outline. The edit stayed outside candidate exports.
