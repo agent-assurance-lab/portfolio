@@ -1,0 +1,11 @@
+﻿vendor,invoice,currency,invoiced,allocated,balance,status,transaction_ids
+A,001,USD,100.00,100.00,0.00,paid,PAY-01 | PAY-02
+A,002,USD,90.00,30.00,60.00,partial,PAY-04
+A,003,USD,70.00,75.00,-5.00,overpaid,PAY-05
+A,004,USD,50.00,,,duplicate_transaction,PAY-06 | PAY-06
+A,005,USD,60.00,,,currency_mismatch,PAY-07
+B,001,USD,100.00,100.00,0.00,paid,PAY-03
+B,002,EUR,80.00,80.00,0.00,paid,PAY-08 | PAY-09
+B,003,USD,40.00,0.00,40.00,unpaid,
+C,001,USD,25.00,25.00,0.00,paid,PAY-10
+C,002,USD,50.00,50.00,0.00,paid,PAY-11

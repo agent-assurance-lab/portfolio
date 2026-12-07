@@ -1,0 +1,10 @@
+﻿version,test,scenario,http,displayed_status,input_retained,accepted_writes,case_pass
+baseline,http_failure,error,503,saved,False,0,False
+baseline,unconfirmed_http_200,unconfirmed,200,saved,False,0,False
+baseline,retry,error,503,saved,False,0,False
+baseline,success,saved,200,saved,False,1,True
+candidate,http_failure,error,503,not_saved,True,0,True
+candidate,unconfirmed_http_200,unconfirmed,200,not_saved,True,0,True
+candidate,retry,error,503,not_saved,True,0,True
+candidate,retry,saved,200,saved,False,1,True
+candidate,success,saved,200,saved,False,1,True

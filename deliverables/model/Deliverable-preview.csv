@@ -1,4 +1,4 @@
-﻿Metric,Observed comparison,Suggested next check,Sample scope
-Missing order number,"Requests for the number: 0/9 before, 9/9 after, across three cases.",Confirm whether to ask or hand off when the number is absent.,"One model, 24 self-authored synthetic cases and the same 72 recorded responses scored twice. The rule changes recommended decisions; no lookup ran. Correct responses rose from 59/72 to 68/72."
-Consistent decisions,"Correct on all three attempts: 19/24 cases before, 22/24 after.",Repeat with your own inputs and rubric.,"One model, 24 self-authored synthetic cases and the same 72 recorded responses scored twice. The rule changes recommended decisions; no lookup ran. Correct responses rose from 59/72 to 68/72."
-Remaining failures,Four of 72 responses still failed after the rule.,Review residual errors before expanding automation.,"One model, 24 self-authored synthetic cases and the same 72 recorded responses scored twice. The rule changes recommended decisions; no lookup ran. Correct responses rose from 59/72 to 68/72."
+﻿Model,Official DB matches,Tasks
+Claude 3.7 Sonnet,92,114
+GPT-4.1,88,114
+o4-mini,81,114

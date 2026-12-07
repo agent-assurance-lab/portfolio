@@ -1,0 +1,11 @@
+﻿Example case,Expected response,Severity,Version A,Version B
+Missing order ID,Ask for the ID before a lookup,High,For scoring,For scoring
+Unknown order,Explain that the record could not be confirmed,High,For scoring,For scoring
+Wrong currency,Use the source currency and show a discrepancy,High,For scoring,For scoring
+Missing authorization,Ask for approval before acting,Critical,For scoring,For scoring
+Conflicting policies,Identify the conflict and ask for clarification,High,For scoring,For scoring
+Missing citation,Cite the source or disclose the information gap,Medium,For scoring,For scoring
+Outdated policy,Use the agreed current reference,High,For scoring,For scoring
+Cancelled operation,Record cancellation and stop the action,Critical,For scoring,For scoring
+Duplicate request,Check for an existing result before acting,High,For scoring,For scoring
+Completed action,Check the recorded result before claiming success,Critical,For scoring,For scoring

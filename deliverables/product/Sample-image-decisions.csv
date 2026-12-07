@@ -1,0 +1,4 @@
+﻿Example,Initial observation,Decision,Review note
+Product set,Blue box and part of the white bag missing,LISTING CANDIDATE,The rework restored both visible regions.
+Tool case,Background retained in the lower handle opening,CHECK EDGE,The local edit cleared the opening and preserved protected alpha. Check for a visible fringe at export size.
+Hanging organizer,Thin top attachment difficult to isolate,HOLD,The comparison did not confirm the attachment outline. The edit stayed outside candidate exports.

@@ -1,0 +1,11 @@
+﻿Check,Action,Decision
+Background,White JPG or transparent PNG as agreed,For review
+Outside contour,Inspect at export size on two backgrounds,For review
+Openings,"Inspect handles, holes and other internal cutouts",For review
+Accessories,Compare every included part against source,For review
+Labels,Read identifiers on source and export,For review
+Logo,Verify shape and placement against source,For review
+Reflection,Check edited reflections against product material,For review
+Small attachments,Escalate ambiguous boundaries,For review
+PNG,Open file and verify transparency,For review
+JPG,Open file and verify background color,For review

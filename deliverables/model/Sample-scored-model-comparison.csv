@@ -1,0 +1,13 @@
+﻿Published task ID,Scoring rule,Claude 3.7 Sonnet,GPT-4.1,o4-mini,Review decision
+0,Official expected database state matches,Fail,Fail,Fail,Review the versions with an official mismatch
+1,Official expected database state matches,Pass,Fail,Pass,Review the versions with an official mismatch
+2,Official expected database state matches,Pass,Pass,Pass,All three matched
+3,Official expected database state matches,Pass,Pass,Pass,All three matched
+4,Official expected database state matches,Pass,Fail,Pass,Review the versions with an official mismatch
+5,Official expected database state matches,Pass,Pass,Fail,Review the versions with an official mismatch
+6,Official expected database state matches,Pass,Pass,Pass,All three matched
+7,Official expected database state matches,Pass,Pass,Pass,All three matched
+8,Official expected database state matches,Pass,Pass,Fail,Review the versions with an official mismatch
+9,Official expected database state matches,Pass,Pass,Pass,All three matched
+10,Official expected database state matches,Pass,Pass,Pass,All three matched
+11,Official expected database state matches,Pass,Pass,Pass,All three matched

@@ -1,0 +1,4 @@
+﻿Sample,Action,Reason,Marked area,Correction or follow-up
+Synthetic FS-204,Clear,Protected region matched the expected export.,,No correction in the protected region under the agreed export settings.
+Synthetic FS-284,Correct,The alert box marks the changed digit for review.,"[286, 428, 307, 453]",Restore FS-204 from the approved source and rerun the same export check.
+Synthetic missing receipt,Hold,Required export evidence missing.,,Supply the matching export receipt and rerun the check.
