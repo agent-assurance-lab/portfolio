@@ -1,0 +1,103 @@
+{
+  "case_id": "01B",
+  "purpose": "Isolated negative controls proving the reconciler detects both shifted amounts and USD-vs-thousands unit confusion. Strictly separated from real SEC data results.",
+  "control_1_shifted_1k_usd": {
+    "injection": "Shifted 10-K/A restated revenue by +$1,000 USD",
+    "detected_mismatch": true,
+    "residual_after_usd": -1000,
+    "result": {
+      "xbrl_tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+      "label": "Total revenue",
+      "period": "FY2023 (2023-01-01 to 2023-12-31)",
+      "currency": "USD",
+      "normalized_unit": "USD",
+      "xbrl_side": {
+        "before_usd": 638764000,
+        "after_usd": 632362000,
+        "diff_usd": -6402000,
+        "source": {
+          "file": "repligen_facts.json",
+          "cik": 730272,
+          "before_accession": "0000950170-24-018809",
+          "after_accession": "0000950170-24-127842",
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31"
+        }
+      },
+      "filing_10ka_side": {
+        "raw_unit": "USD_thousands",
+        "applied_multiplier": 1000,
+        "before_usd_normalized": 638764000,
+        "after_usd_normalized": 632363000,
+        "diff_usd_normalized": -6401000,
+        "source": {
+          "file": "repligen_amended_mirror.txt",
+          "table": "Note 2 - Consolidated Statement of Operations Restatement Reconciliation (p. 71)",
+          "lines": {
+            "before": 6256,
+            "rev_adj": 6307,
+            "other_adj": 6344,
+            "after": 6389
+          }
+        }
+      },
+      "checks": {
+        "before_match": true,
+        "after_match": false,
+        "diff_match": false,
+        "exact_reconciliation_pass": false,
+        "residual_after_usd": -1000
+      }
+    }
+  },
+  "control_2_unit_confusion_usd_vs_thousands": {
+    "injection": "Applied multiplier=1 instead of 1000 (treating $k as raw USD)",
+    "detected_mismatch": true,
+    "residual_after_usd": 631729638,
+    "result": {
+      "xbrl_tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+      "label": "Total revenue",
+      "period": "FY2023 (2023-01-01 to 2023-12-31)",
+      "currency": "USD",
+      "normalized_unit": "USD",
+      "xbrl_side": {
+        "before_usd": 638764000,
+        "after_usd": 632362000,
+        "diff_usd": -6402000,
+        "source": {
+          "file": "repligen_facts.json",
+          "cik": 730272,
+          "before_accession": "0000950170-24-018809",
+          "after_accession": "0000950170-24-127842",
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31"
+        }
+      },
+      "filing_10ka_side": {
+        "raw_unit": "USD_thousands",
+        "applied_multiplier": 1,
+        "before_usd_normalized": 638764,
+        "after_usd_normalized": 632362,
+        "diff_usd_normalized": -6402,
+        "source": {
+          "file": "repligen_amended_mirror.txt",
+          "table": "Note 2 - Consolidated Statement of Operations Restatement Reconciliation (p. 71)",
+          "lines": {
+            "before": 6256,
+            "rev_adj": 6307,
+            "other_adj": 6344,
+            "after": 6389
+          }
+        }
+      },
+      "checks": {
+        "before_match": false,
+        "after_match": false,
+        "diff_match": false,
+        "exact_reconciliation_pass": false,
+        "residual_after_usd": 631729638
+      }
+    }
+  },
+  "all_negative_controls_detected": true
+}

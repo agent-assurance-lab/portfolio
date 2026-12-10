@@ -1,0 +1,6 @@
+﻿Acceptance_Check,Expected_Rule,Observed_Evidence,Verdict,Owner,Next_Action_or_Resume_Trigger,Source_Ref
+Correct issue linked,Reciprocal link and exact title match,Jira ARROW-18364 <-> GitHub #33532 exact title,Pass,Migration owner,Accept identity check for this pair,ARROW-18364 & #33532
+Workflow status,Equivalent terminal completion state,Resolved/Fixed/done <-> closed/completed,Pass,Migration owner,Accept status mapping for this pair,ARROW-18364 & #33532
+Attachment links,All 2 Jira PNG filenames linked in GitHub body,2 of 2 PNG links found in issue body,Pass,Migration owner,Links verified; binary parity held separately,ARROW-18364 & #33532
+Comment counts,Pre-migration comment count matches GitHub count,Jira 3 (2 pre + 1 pointer) vs GitHub 2,Pass,Migration owner,Count reconciled; body text held separately,ARROW-18364 & #33532
+Content parity & repo scope,Binary hash & comment body parity across target batch,Outside single-issue JSON inputs,Hold,Migration owner,"Supply attachment binaries, comments API & batch list",Outside single-issue JSON

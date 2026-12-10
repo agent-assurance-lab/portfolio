@@ -1,0 +1,1131 @@
+{
+  "case_id": "10B",
+  "pattern": 10,
+  "primary_entry": 3,
+  "title": "Eurostat Monthly Retail Trade Multi-Release Handoff Verification",
+  "run_id": "DIRECT18-10B-REVISED",
+  "timestamp_utc": "2026-12-10T10:42:49.073264+00:00",
+  "direct_verification_tier": "DIRECT_RAW_VERIFIED_WITH_BLIND_AI_HANDOFF",
+  "inputs_read": [
+    {
+      "name": "eurostat1.md",
+      "path": "eurostat1.md",
+      "bytes": 22887
+    },
+    {
+      "name": "eurostat2.md",
+      "path": "eurostat2.md",
+      "bytes": 22852
+    },
+    {
+      "name": "eurostat3.md",
+      "path": "eurostat3.md",
+      "bytes": 23020
+    }
+  ],
+  "workflow_7_stages": {
+    "1_problem_occurred": "Eurostat monthly retail trade releases revise prior months' figures while marking sensitive country cells 'c' (confidential). Naive ingestion silently overwrites history, mismatches MoM vs YoY tables, or coerces 'c' to 0.",
+    "2_source_of_truth_and_rules": {
+      "primary_sources": [
+        "eurostat1.md",
+        "eurostat2.md",
+        "eurostat3.md"
+      ],
+      "rule": "Parse country-level MoM and YoY tables (31 geographies each); hand off Cycle 2 state to a blind independent AI operator for Cycle 3; cross-check Revisions note against both MoM and YoY July-25 cells; preserve 'c' verbatim (0 coercions to 0)."
+    },
+    "3_execution": {
+      "c1_to_c2_june_mom_verified": {
+        "Euro area": {
+          "old": "0.3",
+          "new": "0.6"
+        },
+        "EU": {
+          "old": "0.3",
+          "new": "0.5"
+        }
+      },
+      "cycle3_blind_v2_report": {
+        "operator_identity": "Direct18 10B Blind Cycle 3 Operator v2 (flash subagent)",
+        "case_id": "10B",
+        "cycle_transition": "Cycle 2 -> Cycle 3",
+        "source_file_cycle2": "eurostat2.md",
+        "source_file_cycle3": "eurostat3.md",
+        "cycle3_headline": "Volume of retail trade up by 0.1% in the euro area and stable in the EU - Euro indicators - Eurostat",
+        "mom_diff": {
+          "geographies_count": 31,
+          "cycle2_months": [
+            "Feb-25",
+            "Mar-25",
+            "Apr-25",
+            "May-25",
+            "Jun-25",
+            "Jul-25"
+          ],
+          "cycle3_months": [
+            "Mar-25",
+            "Apr-25",
+            "May-25",
+            "Jun-25",
+            "Jul-25",
+            "Aug-25"
+          ],
+          "dropped_months": [
+            "Feb-25"
+          ],
+          "overlap_months": [
+            "Mar-25",
+            "Apr-25",
+            "May-25",
+            "Jun-25",
+            "Jul-25"
+          ],
+          "new_months": [
+            "Aug-25"
+          ],
+          "total_overlapping_cells": 155,
+          "revisions_count": 84,
+          "unchanged_carryover_count": 71,
+          "new_month_cells_count": 31,
+          "confidential_c_cells_in_cycle3": [
+            {
+              "geography": "Czechia",
+              "month": "Aug-25",
+              "value": "c"
+            },
+            {
+              "geography": "Greece",
+              "month": "Aug-25",
+              "value": "c"
+            }
+          ],
+          "revisions": [
+            {
+              "geography": "Euro area",
+              "month": "Mar-25",
+              "cycle2_value": "0.4",
+              "cycle3_value": "0.5"
+            },
+            {
+              "geography": "Euro area",
+              "month": "Jun-25",
+              "cycle2_value": "0.6",
+              "cycle3_value": "0.5"
+            },
+            {
+              "geography": "Euro area",
+              "month": "Jul-25",
+              "cycle2_value": "-0.5",
+              "cycle3_value": "-0.4"
+            },
+            {
+              "geography": "EU",
+              "month": "Mar-25",
+              "cycle2_value": "0.2",
+              "cycle3_value": "0.3"
+            },
+            {
+              "geography": "EU",
+              "month": "Apr-25",
+              "cycle2_value": "1.0",
+              "cycle3_value": "0.9"
+            },
+            {
+              "geography": "EU",
+              "month": "May-25",
+              "cycle2_value": "-0.5",
+              "cycle3_value": "-0.4"
+            },
+            {
+              "geography": "EU",
+              "month": "Jun-25",
+              "cycle2_value": "0.5",
+              "cycle3_value": "0.4"
+            },
+            {
+              "geography": "EU",
+              "month": "Jul-25",
+              "cycle2_value": "-0.4",
+              "cycle3_value": "-0.3"
+            },
+            {
+              "geography": "Bulgaria",
+              "month": "Jul-25",
+              "cycle2_value": "0.6",
+              "cycle3_value": "-0.3"
+            },
+            {
+              "geography": "Czechia",
+              "month": "May-25",
+              "cycle2_value": "-0.5",
+              "cycle3_value": "-0.6"
+            },
+            {
+              "geography": "Czechia",
+              "month": "Jun-25",
+              "cycle2_value": "0.3",
+              "cycle3_value": "0.4"
+            },
+            {
+              "geography": "Czechia",
+              "month": "Jul-25",
+              "cycle2_value": "c",
+              "cycle3_value": "-0.3"
+            },
+            {
+              "geography": "Denmark",
+              "month": "Mar-25",
+              "cycle2_value": "-0.1",
+              "cycle3_value": "-0.2"
+            },
+            {
+              "geography": "Denmark",
+              "month": "May-25",
+              "cycle2_value": "0.5",
+              "cycle3_value": "0.6"
+            },
+            {
+              "geography": "Denmark",
+              "month": "Jun-25",
+              "cycle2_value": "-0.6",
+              "cycle3_value": "-0.7"
+            },
+            {
+              "geography": "Germany",
+              "month": "Mar-25",
+              "cycle2_value": "0.7",
+              "cycle3_value": "0.8"
+            },
+            {
+              "geography": "Germany",
+              "month": "Apr-25",
+              "cycle2_value": "-0.1",
+              "cycle3_value": "0.0"
+            },
+            {
+              "geography": "Germany",
+              "month": "Jun-25",
+              "cycle2_value": "0.9",
+              "cycle3_value": "0.8"
+            },
+            {
+              "geography": "Germany",
+              "month": "Jul-25",
+              "cycle2_value": "-1.5",
+              "cycle3_value": "-0.5"
+            },
+            {
+              "geography": "Estonia",
+              "month": "Mar-25",
+              "cycle2_value": "-1.6",
+              "cycle3_value": "-1.7"
+            },
+            {
+              "geography": "Estonia",
+              "month": "Apr-25",
+              "cycle2_value": "2.0",
+              "cycle3_value": "1.9"
+            },
+            {
+              "geography": "Estonia",
+              "month": "May-25",
+              "cycle2_value": "-2.5",
+              "cycle3_value": "-2.4"
+            },
+            {
+              "geography": "Estonia",
+              "month": "Jun-25",
+              "cycle2_value": "1.0",
+              "cycle3_value": "0.9"
+            },
+            {
+              "geography": "Estonia",
+              "month": "Jul-25",
+              "cycle2_value": "-2.0",
+              "cycle3_value": "-2.2"
+            },
+            {
+              "geography": "Ireland",
+              "month": "Jun-25",
+              "cycle2_value": "0.7",
+              "cycle3_value": "0.5"
+            },
+            {
+              "geography": "Ireland",
+              "month": "Jul-25",
+              "cycle2_value": "0.2",
+              "cycle3_value": "-0.2"
+            },
+            {
+              "geography": "Greece",
+              "month": "Apr-25",
+              "cycle2_value": "0.7",
+              "cycle3_value": "0.6"
+            },
+            {
+              "geography": "Greece",
+              "month": "Jul-25",
+              "cycle2_value": "c",
+              "cycle3_value": "-1.5"
+            },
+            {
+              "geography": "France",
+              "month": "Apr-25",
+              "cycle2_value": "0.7",
+              "cycle3_value": "0.6"
+            },
+            {
+              "geography": "France",
+              "month": "Jun-25",
+              "cycle2_value": "0.0",
+              "cycle3_value": "-0.1"
+            },
+            {
+              "geography": "France",
+              "month": "Jul-25",
+              "cycle2_value": "0.0",
+              "cycle3_value": "-0.9"
+            },
+            {
+              "geography": "Croatia",
+              "month": "Apr-25",
+              "cycle2_value": "1.0",
+              "cycle3_value": "0.9"
+            },
+            {
+              "geography": "Croatia",
+              "month": "May-25",
+              "cycle2_value": "-1.5",
+              "cycle3_value": "-0.7"
+            },
+            {
+              "geography": "Croatia",
+              "month": "Jun-25",
+              "cycle2_value": "3.6",
+              "cycle3_value": "1.6"
+            },
+            {
+              "geography": "Croatia",
+              "month": "Jul-25",
+              "cycle2_value": "-4.0",
+              "cycle3_value": "-1.7"
+            },
+            {
+              "geography": "Italy",
+              "month": "Mar-25",
+              "cycle2_value": "-0.2",
+              "cycle3_value": "-0.1"
+            },
+            {
+              "geography": "Italy",
+              "month": "May-25",
+              "cycle2_value": "c",
+              "cycle3_value": "-0.3"
+            },
+            {
+              "geography": "Italy",
+              "month": "Jun-25",
+              "cycle2_value": "c",
+              "cycle3_value": "0.3"
+            },
+            {
+              "geography": "Italy",
+              "month": "Jul-25",
+              "cycle2_value": "c",
+              "cycle3_value": "-0.2"
+            },
+            {
+              "geography": "Cyprus",
+              "month": "May-25",
+              "cycle2_value": "1.0",
+              "cycle3_value": "1.1"
+            },
+            {
+              "geography": "Latvia",
+              "month": "Mar-25",
+              "cycle2_value": "0.1",
+              "cycle3_value": "0.2"
+            },
+            {
+              "geography": "Latvia",
+              "month": "Apr-25",
+              "cycle2_value": "0.4",
+              "cycle3_value": "0.6"
+            },
+            {
+              "geography": "Latvia",
+              "month": "May-25",
+              "cycle2_value": "-0.7",
+              "cycle3_value": "-0.4"
+            },
+            {
+              "geography": "Latvia",
+              "month": "Jul-25",
+              "cycle2_value": "1.4",
+              "cycle3_value": "1.3"
+            },
+            {
+              "geography": "Lithuania",
+              "month": "Jul-25",
+              "cycle2_value": "1.5",
+              "cycle3_value": "1.1"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "Mar-25",
+              "cycle2_value": "2.8",
+              "cycle3_value": "4.5"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "Apr-25",
+              "cycle2_value": "0.2",
+              "cycle3_value": "-3.2"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "May-25",
+              "cycle2_value": "0.6",
+              "cycle3_value": "0.1"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "Jun-25",
+              "cycle2_value": "-0.2",
+              "cycle3_value": "-4.7"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "Jul-25",
+              "cycle2_value": "0.0",
+              "cycle3_value": "7.1"
+            },
+            {
+              "geography": "Hungary",
+              "month": "Mar-25",
+              "cycle2_value": "-0.4",
+              "cycle3_value": "-0.3"
+            },
+            {
+              "geography": "Malta",
+              "month": "Mar-25",
+              "cycle2_value": "2.6",
+              "cycle3_value": "2.8"
+            },
+            {
+              "geography": "Malta",
+              "month": "Apr-25",
+              "cycle2_value": "-1.3",
+              "cycle3_value": "-1.1"
+            },
+            {
+              "geography": "Malta",
+              "month": "May-25",
+              "cycle2_value": "0.2",
+              "cycle3_value": "0.3"
+            },
+            {
+              "geography": "Malta",
+              "month": "Jul-25",
+              "cycle2_value": "-0.1",
+              "cycle3_value": "-0.2"
+            },
+            {
+              "geography": "Netherlands",
+              "month": "Jul-25",
+              "cycle2_value": "1.1",
+              "cycle3_value": "0.4"
+            },
+            {
+              "geography": "Austria",
+              "month": "Mar-25",
+              "cycle2_value": "-0.1",
+              "cycle3_value": "-0.2"
+            },
+            {
+              "geography": "Austria",
+              "month": "May-25",
+              "cycle2_value": "-0.5",
+              "cycle3_value": "-0.4"
+            },
+            {
+              "geography": "Austria",
+              "month": "Jul-25",
+              "cycle2_value": "-0.3",
+              "cycle3_value": "0.0"
+            },
+            {
+              "geography": "Portugal",
+              "month": "Jun-25",
+              "cycle2_value": "0.6",
+              "cycle3_value": "0.9"
+            },
+            {
+              "geography": "Portugal",
+              "month": "Jul-25",
+              "cycle2_value": "0.1",
+              "cycle3_value": "-0.2"
+            },
+            {
+              "geography": "Romania",
+              "month": "Jul-25",
+              "cycle2_value": "0.3",
+              "cycle3_value": "-0.7"
+            },
+            {
+              "geography": "Slovenia",
+              "month": "Mar-25",
+              "cycle2_value": "-1.4",
+              "cycle3_value": "-0.7"
+            },
+            {
+              "geography": "Slovenia",
+              "month": "Apr-25",
+              "cycle2_value": "0.6",
+              "cycle3_value": "1.2"
+            },
+            {
+              "geography": "Slovenia",
+              "month": "May-25",
+              "cycle2_value": "0.6",
+              "cycle3_value": "0.4"
+            },
+            {
+              "geography": "Slovakia",
+              "month": "Mar-25",
+              "cycle2_value": "-0.8",
+              "cycle3_value": "-0.7"
+            },
+            {
+              "geography": "Slovakia",
+              "month": "Apr-25",
+              "cycle2_value": "2.4",
+              "cycle3_value": "2.3"
+            },
+            {
+              "geography": "Slovakia",
+              "month": "May-25",
+              "cycle2_value": "-1.5",
+              "cycle3_value": "-1.4"
+            },
+            {
+              "geography": "Slovakia",
+              "month": "Jun-25",
+              "cycle2_value": "0.4",
+              "cycle3_value": "0.3"
+            },
+            {
+              "geography": "Slovakia",
+              "month": "Jul-25",
+              "cycle2_value": "0.9",
+              "cycle3_value": "0.8"
+            },
+            {
+              "geography": "Finland",
+              "month": "Apr-25",
+              "cycle2_value": "1.3",
+              "cycle3_value": "0.4"
+            },
+            {
+              "geography": "Finland",
+              "month": "May-25",
+              "cycle2_value": "-2.5",
+              "cycle3_value": "-1.4"
+            },
+            {
+              "geography": "Finland",
+              "month": "Jun-25",
+              "cycle2_value": "0.4",
+              "cycle3_value": "0.2"
+            },
+            {
+              "geography": "Finland",
+              "month": "Jul-25",
+              "cycle2_value": "0.8",
+              "cycle3_value": "0.7"
+            },
+            {
+              "geography": "Sweden",
+              "month": "Mar-25",
+              "cycle2_value": "0.3",
+              "cycle3_value": "0.4"
+            },
+            {
+              "geography": "Sweden",
+              "month": "Apr-25",
+              "cycle2_value": "1.3",
+              "cycle3_value": "1.4"
+            },
+            {
+              "geography": "Sweden",
+              "month": "May-25",
+              "cycle2_value": "-3.9",
+              "cycle3_value": "-4.1"
+            },
+            {
+              "geography": "Sweden",
+              "month": "Jun-25",
+              "cycle2_value": "2.5",
+              "cycle3_value": "2.7"
+            },
+            {
+              "geography": "Norway",
+              "month": "May-25",
+              "cycle2_value": "0.1",
+              "cycle3_value": "0.2"
+            },
+            {
+              "geography": "Norway",
+              "month": "Jun-25",
+              "cycle2_value": "0.1",
+              "cycle3_value": "0.0"
+            },
+            {
+              "geography": "Norway",
+              "month": "Jul-25",
+              "cycle2_value": "0.6",
+              "cycle3_value": "0.7"
+            },
+            {
+              "geography": "Switzerland",
+              "month": "Apr-25",
+              "cycle2_value": "-0.3",
+              "cycle3_value": "-0.2"
+            },
+            {
+              "geography": "Switzerland",
+              "month": "May-25",
+              "cycle2_value": "-0.7",
+              "cycle3_value": "-0.9"
+            },
+            {
+              "geography": "Switzerland",
+              "month": "Jun-25",
+              "cycle2_value": "1.9",
+              "cycle3_value": "2.0"
+            }
+          ],
+          "new_month_values": {
+            "Aug-25": {
+              "Euro area": "0.1",
+              "EU": "0.0",
+              "Belgium": "0.4",
+              "Bulgaria": "0.0",
+              "Czechia": "c",
+              "Denmark": "0.2",
+              "Germany": "-0.2",
+              "Estonia": "-0.3",
+              "Ireland": "-0.5",
+              "Greece": "c",
+              "Spain": "0.4",
+              "France": "0.5",
+              "Croatia": "0.3",
+              "Italy": "-0.3",
+              "Cyprus": "1.5",
+              "Latvia": "1.0",
+              "Lithuania": "1.7",
+              "Luxembourg": "-0.7",
+              "Hungary": "0.8",
+              "Malta": "1.5",
+              "Netherlands": "0.0",
+              "Austria": "-0.4",
+              "Poland": "-0.8",
+              "Portugal": "-0.7",
+              "Romania": "-4.0",
+              "Slovenia": "0.4",
+              "Slovakia": "-0.4",
+              "Finland": "-0.1",
+              "Sweden": "1.1",
+              "Norway": "0.2",
+              "Switzerland": "-0.2"
+            }
+          }
+        },
+        "yoy_diff": {
+          "geographies_count": 31,
+          "cycle2_months": [
+            "Feb-25",
+            "Mar-25",
+            "Apr-25",
+            "May-25",
+            "Jun-25",
+            "Jul-25"
+          ],
+          "cycle3_months": [
+            "Mar-25",
+            "Apr-25",
+            "May-25",
+            "Jun-25",
+            "Jul-25",
+            "Aug-25"
+          ],
+          "dropped_months": [
+            "Feb-25"
+          ],
+          "overlap_months": [
+            "Mar-25",
+            "Apr-25",
+            "May-25",
+            "Jun-25",
+            "Jul-25"
+          ],
+          "new_months": [
+            "Aug-25"
+          ],
+          "total_overlapping_cells": 155,
+          "revisions_count": 54,
+          "unchanged_carryover_count": 101,
+          "new_month_cells_count": 31,
+          "confidential_c_cells_in_cycle3": [
+            {
+              "geography": "Czechia",
+              "month": "Aug-25",
+              "value": "c"
+            },
+            {
+              "geography": "Greece",
+              "month": "Aug-25",
+              "value": "c"
+            }
+          ],
+          "revisions": [
+            {
+              "geography": "Euro area",
+              "month": "Jul-25",
+              "cycle2_value": "2.2",
+              "cycle3_value": "2.1"
+            },
+            {
+              "geography": "EU",
+              "month": "Apr-25",
+              "cycle2_value": "3.0",
+              "cycle3_value": "3.1"
+            },
+            {
+              "geography": "EU",
+              "month": "Jul-25",
+              "cycle2_value": "2.4",
+              "cycle3_value": "2.3"
+            },
+            {
+              "geography": "Czechia",
+              "month": "Jun-25",
+              "cycle2_value": "4.5",
+              "cycle3_value": "4.7"
+            },
+            {
+              "geography": "Czechia",
+              "month": "Jul-25",
+              "cycle2_value": "c",
+              "cycle3_value": "2.5"
+            },
+            {
+              "geography": "Denmark",
+              "month": "Jul-25",
+              "cycle2_value": "2.9",
+              "cycle3_value": "2.7"
+            },
+            {
+              "geography": "Germany",
+              "month": "Apr-25",
+              "cycle2_value": "3.1",
+              "cycle3_value": "3.2"
+            },
+            {
+              "geography": "Germany",
+              "month": "May-25",
+              "cycle2_value": "2.6",
+              "cycle3_value": "2.7"
+            },
+            {
+              "geography": "Germany",
+              "month": "Jul-25",
+              "cycle2_value": "1.8",
+              "cycle3_value": "2.9"
+            },
+            {
+              "geography": "Estonia",
+              "month": "Apr-25",
+              "cycle2_value": "6.2",
+              "cycle3_value": "6.1"
+            },
+            {
+              "geography": "Estonia",
+              "month": "Jun-25",
+              "cycle2_value": "5.0",
+              "cycle3_value": "4.9"
+            },
+            {
+              "geography": "Ireland",
+              "month": "Jul-25",
+              "cycle2_value": "3.1",
+              "cycle3_value": "2.2"
+            },
+            {
+              "geography": "Greece",
+              "month": "Jul-25",
+              "cycle2_value": "c",
+              "cycle3_value": "2.1"
+            },
+            {
+              "geography": "France",
+              "month": "May-25",
+              "cycle2_value": "3.2",
+              "cycle3_value": "3.1"
+            },
+            {
+              "geography": "France",
+              "month": "Jun-25",
+              "cycle2_value": "3.7",
+              "cycle3_value": "3.8"
+            },
+            {
+              "geography": "France",
+              "month": "Jul-25",
+              "cycle2_value": "3.0",
+              "cycle3_value": "1.2"
+            },
+            {
+              "geography": "Croatia",
+              "month": "Mar-25",
+              "cycle2_value": "3.7",
+              "cycle3_value": "3.6"
+            },
+            {
+              "geography": "Croatia",
+              "month": "Jul-25",
+              "cycle2_value": "1.4",
+              "cycle3_value": "1.5"
+            },
+            {
+              "geography": "Italy",
+              "month": "May-25",
+              "cycle2_value": "c",
+              "cycle3_value": "-0.3"
+            },
+            {
+              "geography": "Italy",
+              "month": "Jun-25",
+              "cycle2_value": "c",
+              "cycle3_value": "0.4"
+            },
+            {
+              "geography": "Italy",
+              "month": "Jul-25",
+              "cycle2_value": "c",
+              "cycle3_value": "0.3"
+            },
+            {
+              "geography": "Latvia",
+              "month": "Mar-25",
+              "cycle2_value": "-0.7",
+              "cycle3_value": "-0.6"
+            },
+            {
+              "geography": "Latvia",
+              "month": "Jun-25",
+              "cycle2_value": "1.5",
+              "cycle3_value": "1.4"
+            },
+            {
+              "geography": "Latvia",
+              "month": "Jul-25",
+              "cycle2_value": "1.7",
+              "cycle3_value": "1.6"
+            },
+            {
+              "geography": "Lithuania",
+              "month": "Jul-25",
+              "cycle2_value": "5.1",
+              "cycle3_value": "4.7"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "Mar-25",
+              "cycle2_value": "7.6",
+              "cycle3_value": "7.5"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "Apr-25",
+              "cycle2_value": "8.3",
+              "cycle3_value": "8.1"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "May-25",
+              "cycle2_value": "6.5",
+              "cycle3_value": "6.9"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "Jun-25",
+              "cycle2_value": "4.4",
+              "cycle3_value": "2.6"
+            },
+            {
+              "geography": "Luxembourg",
+              "month": "Jul-25",
+              "cycle2_value": "3.2",
+              "cycle3_value": "3.8"
+            },
+            {
+              "geography": "Malta",
+              "month": "Apr-25",
+              "cycle2_value": "0.3",
+              "cycle3_value": "0.5"
+            },
+            {
+              "geography": "Malta",
+              "month": "May-25",
+              "cycle2_value": "-0.8",
+              "cycle3_value": "-0.4"
+            },
+            {
+              "geography": "Malta",
+              "month": "Jun-25",
+              "cycle2_value": "6.9",
+              "cycle3_value": "7.2"
+            },
+            {
+              "geography": "Malta",
+              "month": "Jul-25",
+              "cycle2_value": "4.7",
+              "cycle3_value": "3.9"
+            },
+            {
+              "geography": "Netherlands",
+              "month": "Jul-25",
+              "cycle2_value": "2.7",
+              "cycle3_value": "2.2"
+            },
+            {
+              "geography": "Austria",
+              "month": "Jul-25",
+              "cycle2_value": "0.4",
+              "cycle3_value": "0.9"
+            },
+            {
+              "geography": "Portugal",
+              "month": "Jun-25",
+              "cycle2_value": "5.6",
+              "cycle3_value": "5.9"
+            },
+            {
+              "geography": "Slovenia",
+              "month": "Mar-25",
+              "cycle2_value": "0.3",
+              "cycle3_value": "0.1"
+            },
+            {
+              "geography": "Slovenia",
+              "month": "Jun-25",
+              "cycle2_value": "2.8",
+              "cycle3_value": "2.9"
+            },
+            {
+              "geography": "Slovenia",
+              "month": "Jul-25",
+              "cycle2_value": "-0.7",
+              "cycle3_value": "-0.4"
+            },
+            {
+              "geography": "Slovakia",
+              "month": "Mar-25",
+              "cycle2_value": "-2.8",
+              "cycle3_value": "-2.7"
+            },
+            {
+              "geography": "Slovakia",
+              "month": "May-25",
+              "cycle2_value": "-1.7",
+              "cycle3_value": "-1.5"
+            },
+            {
+              "geography": "Slovakia",
+              "month": "Jun-25",
+              "cycle2_value": "-0.4",
+              "cycle3_value": "-0.3"
+            },
+            {
+              "geography": "Slovakia",
+              "month": "Jul-25",
+              "cycle2_value": "0.1",
+              "cycle3_value": "-0.2"
+            },
+            {
+              "geography": "Finland",
+              "month": "Mar-25",
+              "cycle2_value": "-1.5",
+              "cycle3_value": "-1.3"
+            },
+            {
+              "geography": "Finland",
+              "month": "Apr-25",
+              "cycle2_value": "2.5",
+              "cycle3_value": "2.1"
+            },
+            {
+              "geography": "Finland",
+              "month": "May-25",
+              "cycle2_value": "-4.0",
+              "cycle3_value": "-4.3"
+            },
+            {
+              "geography": "Finland",
+              "month": "Jun-25",
+              "cycle2_value": "-1.2",
+              "cycle3_value": "-1.5"
+            },
+            {
+              "geography": "Finland",
+              "month": "Jul-25",
+              "cycle2_value": "0.1",
+              "cycle3_value": "0.6"
+            },
+            {
+              "geography": "Sweden",
+              "month": "Apr-25",
+              "cycle2_value": "4.2",
+              "cycle3_value": "4.3"
+            },
+            {
+              "geography": "Sweden",
+              "month": "May-25",
+              "cycle2_value": "-1.4",
+              "cycle3_value": "-1.5"
+            },
+            {
+              "geography": "Sweden",
+              "month": "Jul-25",
+              "cycle2_value": "2.9",
+              "cycle3_value": "2.8"
+            },
+            {
+              "geography": "Switzerland",
+              "month": "Apr-25",
+              "cycle2_value": "0.8",
+              "cycle3_value": "0.9"
+            },
+            {
+              "geography": "Switzerland",
+              "month": "Jul-25",
+              "cycle2_value": "0.7",
+              "cycle3_value": "0.9"
+            }
+          ],
+          "new_month_values": {
+            "Aug-25": {
+              "Euro area": "1.0",
+              "EU": "1.1",
+              "Belgium": "1.1",
+              "Bulgaria": "4.9",
+              "Czechia": "c",
+              "Denmark": "2.9",
+              "Germany": "1.8",
+              "Estonia": "-1.1",
+              "Ireland": "1.4",
+              "Greece": "c",
+              "Spain": "4.6",
+              "France": "-1.4",
+              "Croatia": "2.4",
+              "Italy": "-0.6",
+              "Cyprus": "9.4",
+              "Latvia": "4.3",
+              "Lithuania": "6.4",
+              "Luxembourg": "7.3",
+              "Hungary": "2.4",
+              "Malta": "9.2",
+              "Netherlands": "0.9",
+              "Austria": "0.1",
+              "Poland": "1.9",
+              "Portugal": "4.0",
+              "Romania": "-3.8",
+              "Slovenia": "0.7",
+              "Slovakia": "-0.3",
+              "Finland": "-1.2",
+              "Sweden": "4.0",
+              "Norway": "5.0",
+              "Switzerland": "-0.2"
+            }
+          }
+        },
+        "revisions_note_cross_check": {
+          "revisions_note_text": "Data of previous months have been revised compared to those issued in the [News Release](https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-04092025-ap) of 4 September 2025. The monthly percentage change for July 2025 has been revised from -0.5% to -0.4% in the euro area and from -0.4% to -0.3% in the EU. The annual percentage change has been revised from +2.2% to +2.1% in the euro area and from +2.4% to +2.3% in the EU.",
+          "checks": {
+            "mom_july_2025_euro_area": {
+              "note_claim": "-0.5% to -0.4%",
+              "cycle2_value": "-0.5",
+              "cycle3_value": "-0.4",
+              "matches": true
+            },
+            "mom_july_2025_eu": {
+              "note_claim": "-0.4% to -0.3%",
+              "cycle2_value": "-0.4",
+              "cycle3_value": "-0.3",
+              "matches": true
+            },
+            "yoy_july_2025_euro_area": {
+              "note_claim": "+2.2% to +2.1%",
+              "cycle2_value": "2.2",
+              "cycle3_value": "2.1",
+              "matches": true
+            },
+            "yoy_july_2025_eu": {
+              "note_claim": "+2.4% to +2.3%",
+              "cycle2_value": "2.4",
+              "cycle3_value": "2.3",
+              "matches": true
+            }
+          },
+          "all_checks_passed": true
+        },
+        "confidential_c_preserved_count": 4,
+        "confidential_c_breakdown": {
+          "mom_table": 2,
+          "yoy_table": 2
+        },
+        "zero_coercion_violations": 0,
+        "overall_decision": "PASS_READY_FOR_CLIENT_SIGNOFF",
+        "client_decision": "pending_client_signoff"
+      }
+    },
+    "4_independent_readback": {
+      "method": "Blind independent AI operator v2 (session independent_ai_operator_v2) verified Cycle 3 against Cycle 2 and Eurostat Revisions note",
+      "initial_run_parser_bug_caught_by_blind_v1": true,
+      "v2_revisions_note_all_passed": true,
+      "zero_coercion_violations": 0
+    },
+    "5_exceptions_and_owners": [
+      {
+        "target_id": "CONFIDENTIAL-C-CELLS",
+        "status": "hold_confidential_from_numeric_aggregation",
+        "reason": "4 confidential 'c' cells in Cycle 3 MoM+YoY (Czechia & Greece Aug-25) preserved verbatim with 0 coercions to 0.",
+        "owner": "Macroeconomic Analytics & Statistical Governance",
+        "resume_trigger": "Subsequent Eurostat release publishing unmasked figures."
+      }
+    ],
+    "6_proceed_hold_decision": {
+      "technical_recommendation": "proceed_published_series_with_confidential_holds",
+      "client_decision": "pending_client_signoff"
+    },
+    "7_reverification_or_handoff": {
+      "initial_run_preserved": "10B_initial_bug_caught.json (blind independent AI operator v1 caught shifted table indices via revisions_note cross-check -> HOLD_YOY_CROSS_CHECK_MISMATCH)",
+      "revised_handoff_operator": "Direct18 10B Blind Cycle 3 Operator v2 (flash subagent)",
+      "revised_handoff_session_id": "independent_ai_operator_v2"
+    }
+  },
+  "scope_boundaries": {
+    "directly_verified": [
+      "Cycle 1->2 Jun-25 MoM: EA +0.3->+0.6, EU +0.3->+0.5.",
+      "Cycle 2->3 blind v2: MoM 84 revised + 71 unchanged (155); YoY 54 revised + 101 unchanged (155); Revisions note 4/4 match; 4 'c' cells preserved, 0 coercions."
+    ],
+    "explicitly_out_of_scope": [
+      "Human operator onboarding and human work hours (unmeasured)."
+    ]
+  },
+  "core_vs_adapter_changes": {
+    "core_v3_lines_changed": 0,
+    "authority_guard_lines_changed": 0,
+    "adapter_fix": "Selected country-level MoM & YoY tables (>=25 rows + title_context match) instead of tables[0]/tables[1]."
+  }
+}

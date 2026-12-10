@@ -1,0 +1,110 @@
+{
+  "case_id": "05B",
+  "pattern": 5,
+  "primary_entry": 2,
+  "title": "Apache Arrow Jira (ARROW-18364) to GitHub (#33532) Migration Acceptance",
+  "run_id": "DIRECT18-05B-INIT",
+  "timestamp_utc": "2026-12-10T10:32:07.581475+00:00",
+  "direct_verification_tier": "DIRECT_RAW_VERIFIED",
+  "inputs_read": [
+    {
+      "name": "arrow_jira.json",
+      "path": "arrow_jira.json",
+      "bytes": 14194
+    },
+    {
+      "name": "arrow_gh.json",
+      "path": "arrow_gh.json",
+      "bytes": 4985
+    }
+  ],
+  "workflow_7_stages": {
+    "1_problem_occurred": "During Apache Arrow's issue-tracker migration from ASF Jira to GitHub Issues, verifying migration acceptance requires proving bidirectional ID linkage, exact title preservation, vocabulary translation across status models (Jira Resolved/Fixed -> GitHub closed/completed), and attachment/comment parity without overclaiming beyond inspected records.",
+    "2_source_of_truth_and_rules": {
+      "primary_sources": [
+        "ASF Jira REST JSON (arrow_jira.json)",
+        "GitHub Issues REST JSON (arrow_gh.json)"
+      ],
+      "rule": "Verify bidirectional URL/key cross-reference, exact title match, explicit status-vocabulary mapping, and attachment preservation on ARROW-18364 <-> #33532; flag comment-count differences with root cause; bound acceptance strictly to this 1 verified record."
+    },
+    "3_execution": {
+      "jira_key": "ARROW-18364",
+      "github_number": 33532,
+      "github_html_url": "https://github.com/apache/arrow/issues/33532",
+      "bidirectional_link_checks": {
+        "jira_customfield_12311020_matches_gh_url": true,
+        "jira_migration_comment_matches_gh_url": true,
+        "github_body_references_jira_key_and_url": true
+      },
+      "title_check": {
+        "jira_summary": "MIGRATION: Update GitHub issue templates to support bug reports and feature requests",
+        "github_title": "MIGRATION: Update GitHub issue templates to support bug reports and feature requests",
+        "exact_match": true
+      },
+      "status_vocabulary_mapping": {
+        "jira_status": "Resolved",
+        "jira_status_category": "done",
+        "jira_resolution": "Fixed",
+        "github_state": "closed",
+        "github_state_reason": "completed",
+        "aligned": true
+      },
+      "attachments_check": {
+        "jira_attachments": [
+          "image-2022-11-22-11-53-20-840.png",
+          "image-2022-11-22-11-55-17-106.png"
+        ],
+        "found_in_github_body": [
+          "image-2022-11-22-11-53-20-840.png",
+          "image-2022-11-22-11-55-17-106.png"
+        ],
+        "all_links_present": true,
+        "binary_content_verified": false
+      },
+      "comment_count_reconciliation": {
+        "jira_comments_total": 3,
+        "jira_post_migration_pointer_comments": 1,
+        "github_comments_count": 2,
+        "pre_migration_comments_match": true
+      }
+    },
+    "4_independent_readback": {
+      "method": "Cross-system JSON readback comparing ASF Jira REST record against GitHub REST record",
+      "all_core_migration_checks_passed": true,
+      "verified_record_count": 1
+    },
+    "5_exceptions_and_owners": [
+      {
+        "target_id": "ARROW-MIGRATION-POPULATION-SCOPE",
+        "status": "hold_single_record_scope_boundary",
+        "reason": "Only 1 migrated pair (ARROW-18364 <-> #33532) is fetched and verified; comment-body text in GitHub (separate comments endpoint) and overall repo-wide migration quality are not verified here.",
+        "owner": "Engineering Migration Lead",
+        "resume_trigger": "Batch export of additional Jira/GitHub issue pairs and GitHub comments endpoint if full-migration sign-off is required."
+      }
+    ],
+    "6_proceed_hold_decision": {
+      "technical_recommendation": "proceed_single_record_migration_acceptance_hold_repo_wide_claim",
+      "client_decision": "pending_client_signoff"
+    },
+    "7_reverification_or_handoff": {
+      "reverification": "Deterministic bidirectional JSON cross-check complete.",
+      "handoff": "Not required for single-record Entry 2 acceptance."
+    }
+  },
+  "scope_boundaries": {
+    "directly_verified": [
+      "Bidirectional link ARROW-18364 <-> https://github.com/apache/arrow/issues/33532 confirmed in both systems.",
+      "Title exact match, Jira Resolved/Fixed <-> GitHub closed/completed mapping, 2/2 PNG attachment links found in GH body (binaries not fetched).",
+      "Comment count delta (Jira 3 vs GH 2) explained by 1 post-migration pointer comment on Jira."
+    ],
+    "explicitly_out_of_scope": [
+      "GitHub comment body text (not included in single-issue REST JSON) and repository-wide migration completeness across other ARROW-* issues.",
+      "Attachment binary file contents (not fetched; only link presence checked)."
+    ]
+  },
+  "core_vs_adapter_changes": {
+    "core_v3_lines_changed": 0,
+    "authority_guard_lines_changed": 0,
+    "adapter_used": "Jira-to-GitHub REST JSON migration comparison adapter"
+  }
+}

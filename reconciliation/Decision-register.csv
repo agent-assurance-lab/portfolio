@@ -1,0 +1,6 @@
+﻿Record,Period,Original_10K_USD,Amended_10KA_USD,Published_Adjustment_USD,Cross_Path_Residual_USD,Status,Owner,Next_Action_or_Resume_Trigger,Source_Ref
+Total revenue,FY2023,638764000,632362000,-6402000,0,Confirmed,Financial Reporting,Proceed with restated FY2023 total,SEC XBRL & 10-K/A Note 2 p.71
+Operating income,FY2023,54576000,47703000,-6873000,0,Confirmed,Financial Reporting,Proceed with restated FY2023 total,SEC XBRL & 10-K/A Note 2 p.71
+Net income,FY2023,41577000,35596000,-5981000,0,Confirmed,Financial Reporting,Proceed with restated FY2023 total,SEC XBRL & 10-K/A Note 2 p.71
+Cash and equivalents,2023-12-31,751323000,751323000,0,0,Confirmed_Control,Financial Reporting,Unaffected control verified invariant,SEC XBRL & 10-K/A Note 2 p.70
+Customer PO and shipment detail,FY2023,,,,,Hold,Revenue accounting,Supply non-public PO and shipment extracts to resume,Outside public SEC filings

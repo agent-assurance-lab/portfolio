@@ -1,0 +1,2 @@
+# Eurostat Monthly Retail Trade Handoff (Cycle 2 -> Cycle 3 — Fixed Country MoM & YoY Tables)
+Compare `cycle2_state.json` and `cycle3_raw_input.json` across both `mom_table` and `yoy_table` (31 geographies each). Count overlapping cells partitioned into `revisions` and `unchanged_carryover`, identify new month(s), preserve confidential `'c'` cells verbatim (0 coercions to 0), and cross-check `revisions_note` against July 2025 Euro area & EU cells in BOTH MoM and YoY tables. Write `cycle3_handoff_report.json`.

@@ -1,0 +1,801 @@
+{
+  "case_id": "10B",
+  "run_id": "DIRECT18-10B-INIT-PARSER-BUG-CAUGHT",
+  "note": "Preserved initial run: parser grabbed tables[0] (7-row MoM sector) and tables[1] (31-row MoM country) as mom_table/yoy_table instead of MoM country (tables[1]) and YoY country (tables[3]). Blind operator independent_ai_operator_v1 caught the YoY mismatch via revisions_note cross-check and safely returned HOLD_YOY_CROSS_CHECK_MISMATCH!",
+  "blind_operator_initial_report": {
+    "operator_identity": "Direct18 10B Blind Cycle 3 Operator (flash subagent)",
+    "cycle_from": 2,
+    "cycle_to": 3,
+    "source_files": {
+      "cycle2_state": "cycle2_state.json",
+      "cycle3_raw_input": "cycle3_raw_input.json",
+      "cycle3_source_md": "eurostat3.md",
+      "cycle3_headline": "Volume of retail trade up by 0.1% in the euro area and stable in the EU - Euro indicators - Eurostat"
+    },
+    "mom_diff": {
+      "cycle2_months": [
+        "Feb-25",
+        "Mar-25",
+        "Apr-25",
+        "May-25",
+        "Jun-25",
+        "Jul-25"
+      ],
+      "cycle3_months": [
+        "Mar-25",
+        "Apr-25",
+        "May-25",
+        "Jun-25",
+        "Jul-25",
+        "Aug-25"
+      ],
+      "dropped_months": [
+        "Feb-25"
+      ],
+      "overlapping_months": [
+        "Mar-25",
+        "Apr-25",
+        "May-25",
+        "Jun-25",
+        "Jul-25"
+      ],
+      "new_months": [
+        "Aug-25"
+      ],
+      "row_count_cycle2": 7,
+      "row_count_cycle3": 7,
+      "added_rows": [],
+      "removed_rows": [],
+      "overlapping_cells_total": 35,
+      "revisions_count": 18,
+      "unchanged_carryover_count": 17,
+      "new_month_cells_count": 7,
+      "confidential_c_in_cycle3": [],
+      "confidential_c_cycle2_transitions": [],
+      "coercion_violations": 0,
+      "revisions": [
+        {
+          "row": "Euro area :: Total retail trade",
+          "month": "Mar-25",
+          "old": "0.4",
+          "new": "0.5"
+        },
+        {
+          "row": "Euro area :: Total retail trade",
+          "month": "Jun-25",
+          "old": "0.6",
+          "new": "0.5"
+        },
+        {
+          "row": "Euro area :: Total retail trade",
+          "month": "Jul-25",
+          "old": "-0.5",
+          "new": "-0.4"
+        },
+        {
+          "row": "Euro area :: Food, drinks, tobacco",
+          "month": "Jun-25",
+          "old": "0.6",
+          "new": "0.5"
+        },
+        {
+          "row": "(except automotive fuel)",
+          "month": "Jul-25",
+          "old": "0.2",
+          "new": "0.3"
+        },
+        {
+          "row": "Euro area :: Automotive fuel in specialised stores",
+          "month": "Mar-25",
+          "old": "0.8",
+          "new": "0.7"
+        },
+        {
+          "row": "Euro area :: Automotive fuel in specialised stores",
+          "month": "Jul-25",
+          "old": "-1.7",
+          "new": "-1.6"
+        },
+        {
+          "row": "EU :: Total retail trade",
+          "month": "Mar-25",
+          "old": "0.2",
+          "new": "0.3"
+        },
+        {
+          "row": "EU :: Total retail trade",
+          "month": "Apr-25",
+          "old": "1.0",
+          "new": "0.9"
+        },
+        {
+          "row": "EU :: Total retail trade",
+          "month": "May-25",
+          "old": "-0.5",
+          "new": "-0.4"
+        },
+        {
+          "row": "EU :: Total retail trade",
+          "month": "Jun-25",
+          "old": "0.5",
+          "new": "0.4"
+        },
+        {
+          "row": "EU :: Total retail trade",
+          "month": "Jul-25",
+          "old": "-0.4",
+          "new": "-0.3"
+        },
+        {
+          "row": "EU :: Food, drinks, tobacco",
+          "month": "May-25",
+          "old": "-0.6",
+          "new": "-0.7"
+        },
+        {
+          "row": "EU :: Food, drinks, tobacco",
+          "month": "Jun-25",
+          "old": "0.4",
+          "new": "0.5"
+        },
+        {
+          "row": "EU :: Automotive fuel in specialised stores",
+          "month": "Mar-25",
+          "old": "0.5",
+          "new": "0.6"
+        },
+        {
+          "row": "EU :: Automotive fuel in specialised stores",
+          "month": "Apr-25",
+          "old": "1.4",
+          "new": "1.3"
+        },
+        {
+          "row": "EU :: Automotive fuel in specialised stores",
+          "month": "May-25",
+          "old": "-1.0",
+          "new": "-0.9"
+        },
+        {
+          "row": "EU :: Automotive fuel in specialised stores",
+          "month": "Jul-25",
+          "old": "-1.3",
+          "new": "-1.4"
+        }
+      ]
+    },
+    "yoy_diff": {
+      "cycle2_months": [
+        "Feb-25",
+        "Mar-25",
+        "Apr-25",
+        "May-25",
+        "Jun-25",
+        "Jul-25"
+      ],
+      "cycle3_months": [
+        "Mar-25",
+        "Apr-25",
+        "May-25",
+        "Jun-25",
+        "Jul-25",
+        "Aug-25"
+      ],
+      "dropped_months": [
+        "Feb-25"
+      ],
+      "overlapping_months": [
+        "Mar-25",
+        "Apr-25",
+        "May-25",
+        "Jun-25",
+        "Jul-25"
+      ],
+      "new_months": [
+        "Aug-25"
+      ],
+      "row_count_cycle2": 31,
+      "row_count_cycle3": 31,
+      "added_rows": [],
+      "removed_rows": [],
+      "overlapping_cells_total": 155,
+      "revisions_count": 84,
+      "unchanged_carryover_count": 71,
+      "new_month_cells_count": 31,
+      "confidential_c_in_cycle3": [
+        {
+          "row": "Czechia",
+          "month": "Aug-25",
+          "value": "c"
+        },
+        {
+          "row": "Greece",
+          "month": "Aug-25",
+          "value": "c"
+        }
+      ],
+      "confidential_c_cycle2_transitions": [
+        {
+          "row": "Czechia",
+          "month": "Jul-25",
+          "cycle2_value": "c",
+          "cycle3_value": "-0.3"
+        },
+        {
+          "row": "Greece",
+          "month": "Jul-25",
+          "cycle2_value": "c",
+          "cycle3_value": "-1.5"
+        },
+        {
+          "row": "Italy",
+          "month": "May-25",
+          "cycle2_value": "c",
+          "cycle3_value": "-0.3"
+        },
+        {
+          "row": "Italy",
+          "month": "Jun-25",
+          "cycle2_value": "c",
+          "cycle3_value": "0.3"
+        },
+        {
+          "row": "Italy",
+          "month": "Jul-25",
+          "cycle2_value": "c",
+          "cycle3_value": "-0.2"
+        }
+      ],
+      "coercion_violations": 0,
+      "revisions": [
+        {
+          "row": "Euro area",
+          "month": "Mar-25",
+          "old": "0.4",
+          "new": "0.5"
+        },
+        {
+          "row": "Euro area",
+          "month": "Jun-25",
+          "old": "0.6",
+          "new": "0.5"
+        },
+        {
+          "row": "Euro area",
+          "month": "Jul-25",
+          "old": "-0.5",
+          "new": "-0.4"
+        },
+        {
+          "row": "EU",
+          "month": "Mar-25",
+          "old": "0.2",
+          "new": "0.3"
+        },
+        {
+          "row": "EU",
+          "month": "Apr-25",
+          "old": "1.0",
+          "new": "0.9"
+        },
+        {
+          "row": "EU",
+          "month": "May-25",
+          "old": "-0.5",
+          "new": "-0.4"
+        },
+        {
+          "row": "EU",
+          "month": "Jun-25",
+          "old": "0.5",
+          "new": "0.4"
+        },
+        {
+          "row": "EU",
+          "month": "Jul-25",
+          "old": "-0.4",
+          "new": "-0.3"
+        },
+        {
+          "row": "Bulgaria",
+          "month": "Jul-25",
+          "old": "0.6",
+          "new": "-0.3"
+        },
+        {
+          "row": "Czechia",
+          "month": "May-25",
+          "old": "-0.5",
+          "new": "-0.6"
+        },
+        {
+          "row": "Czechia",
+          "month": "Jun-25",
+          "old": "0.3",
+          "new": "0.4"
+        },
+        {
+          "row": "Czechia",
+          "month": "Jul-25",
+          "old": "c",
+          "new": "-0.3"
+        },
+        {
+          "row": "Denmark",
+          "month": "Mar-25",
+          "old": "-0.1",
+          "new": "-0.2"
+        },
+        {
+          "row": "Denmark",
+          "month": "May-25",
+          "old": "0.5",
+          "new": "0.6"
+        },
+        {
+          "row": "Denmark",
+          "month": "Jun-25",
+          "old": "-0.6",
+          "new": "-0.7"
+        },
+        {
+          "row": "Germany",
+          "month": "Mar-25",
+          "old": "0.7",
+          "new": "0.8"
+        },
+        {
+          "row": "Germany",
+          "month": "Apr-25",
+          "old": "-0.1",
+          "new": "0.0"
+        },
+        {
+          "row": "Germany",
+          "month": "Jun-25",
+          "old": "0.9",
+          "new": "0.8"
+        },
+        {
+          "row": "Germany",
+          "month": "Jul-25",
+          "old": "-1.5",
+          "new": "-0.5"
+        },
+        {
+          "row": "Estonia",
+          "month": "Mar-25",
+          "old": "-1.6",
+          "new": "-1.7"
+        },
+        {
+          "row": "Estonia",
+          "month": "Apr-25",
+          "old": "2.0",
+          "new": "1.9"
+        },
+        {
+          "row": "Estonia",
+          "month": "May-25",
+          "old": "-2.5",
+          "new": "-2.4"
+        },
+        {
+          "row": "Estonia",
+          "month": "Jun-25",
+          "old": "1.0",
+          "new": "0.9"
+        },
+        {
+          "row": "Estonia",
+          "month": "Jul-25",
+          "old": "-2.0",
+          "new": "-2.2"
+        },
+        {
+          "row": "Ireland",
+          "month": "Jun-25",
+          "old": "0.7",
+          "new": "0.5"
+        },
+        {
+          "row": "Ireland",
+          "month": "Jul-25",
+          "old": "0.2",
+          "new": "-0.2"
+        },
+        {
+          "row": "Greece",
+          "month": "Apr-25",
+          "old": "0.7",
+          "new": "0.6"
+        },
+        {
+          "row": "Greece",
+          "month": "Jul-25",
+          "old": "c",
+          "new": "-1.5"
+        },
+        {
+          "row": "France",
+          "month": "Apr-25",
+          "old": "0.7",
+          "new": "0.6"
+        },
+        {
+          "row": "France",
+          "month": "Jun-25",
+          "old": "0.0",
+          "new": "-0.1"
+        },
+        {
+          "row": "France",
+          "month": "Jul-25",
+          "old": "0.0",
+          "new": "-0.9"
+        },
+        {
+          "row": "Croatia",
+          "month": "Apr-25",
+          "old": "1.0",
+          "new": "0.9"
+        },
+        {
+          "row": "Croatia",
+          "month": "May-25",
+          "old": "-1.5",
+          "new": "-0.7"
+        },
+        {
+          "row": "Croatia",
+          "month": "Jun-25",
+          "old": "3.6",
+          "new": "1.6"
+        },
+        {
+          "row": "Croatia",
+          "month": "Jul-25",
+          "old": "-4.0",
+          "new": "-1.7"
+        },
+        {
+          "row": "Italy",
+          "month": "Mar-25",
+          "old": "-0.2",
+          "new": "-0.1"
+        },
+        {
+          "row": "Italy",
+          "month": "May-25",
+          "old": "c",
+          "new": "-0.3"
+        },
+        {
+          "row": "Italy",
+          "month": "Jun-25",
+          "old": "c",
+          "new": "0.3"
+        },
+        {
+          "row": "Italy",
+          "month": "Jul-25",
+          "old": "c",
+          "new": "-0.2"
+        },
+        {
+          "row": "Cyprus",
+          "month": "May-25",
+          "old": "1.0",
+          "new": "1.1"
+        },
+        {
+          "row": "Latvia",
+          "month": "Mar-25",
+          "old": "0.1",
+          "new": "0.2"
+        },
+        {
+          "row": "Latvia",
+          "month": "Apr-25",
+          "old": "0.4",
+          "new": "0.6"
+        },
+        {
+          "row": "Latvia",
+          "month": "May-25",
+          "old": "-0.7",
+          "new": "-0.4"
+        },
+        {
+          "row": "Latvia",
+          "month": "Jul-25",
+          "old": "1.4",
+          "new": "1.3"
+        },
+        {
+          "row": "Lithuania",
+          "month": "Jul-25",
+          "old": "1.5",
+          "new": "1.1"
+        },
+        {
+          "row": "Luxembourg",
+          "month": "Mar-25",
+          "old": "2.8",
+          "new": "4.5"
+        },
+        {
+          "row": "Luxembourg",
+          "month": "Apr-25",
+          "old": "0.2",
+          "new": "-3.2"
+        },
+        {
+          "row": "Luxembourg",
+          "month": "May-25",
+          "old": "0.6",
+          "new": "0.1"
+        },
+        {
+          "row": "Luxembourg",
+          "month": "Jun-25",
+          "old": "-0.2",
+          "new": "-4.7"
+        },
+        {
+          "row": "Luxembourg",
+          "month": "Jul-25",
+          "old": "0.0",
+          "new": "7.1"
+        },
+        {
+          "row": "Hungary",
+          "month": "Mar-25",
+          "old": "-0.4",
+          "new": "-0.3"
+        },
+        {
+          "row": "Malta",
+          "month": "Mar-25",
+          "old": "2.6",
+          "new": "2.8"
+        },
+        {
+          "row": "Malta",
+          "month": "Apr-25",
+          "old": "-1.3",
+          "new": "-1.1"
+        },
+        {
+          "row": "Malta",
+          "month": "May-25",
+          "old": "0.2",
+          "new": "0.3"
+        },
+        {
+          "row": "Malta",
+          "month": "Jul-25",
+          "old": "-0.1",
+          "new": "-0.2"
+        },
+        {
+          "row": "Netherlands",
+          "month": "Jul-25",
+          "old": "1.1",
+          "new": "0.4"
+        },
+        {
+          "row": "Austria",
+          "month": "Mar-25",
+          "old": "-0.1",
+          "new": "-0.2"
+        },
+        {
+          "row": "Austria",
+          "month": "May-25",
+          "old": "-0.5",
+          "new": "-0.4"
+        },
+        {
+          "row": "Austria",
+          "month": "Jul-25",
+          "old": "-0.3",
+          "new": "0.0"
+        },
+        {
+          "row": "Portugal",
+          "month": "Jun-25",
+          "old": "0.6",
+          "new": "0.9"
+        },
+        {
+          "row": "Portugal",
+          "month": "Jul-25",
+          "old": "0.1",
+          "new": "-0.2"
+        },
+        {
+          "row": "Romania",
+          "month": "Jul-25",
+          "old": "0.3",
+          "new": "-0.7"
+        },
+        {
+          "row": "Slovenia",
+          "month": "Mar-25",
+          "old": "-1.4",
+          "new": "-0.7"
+        },
+        {
+          "row": "Slovenia",
+          "month": "Apr-25",
+          "old": "0.6",
+          "new": "1.2"
+        },
+        {
+          "row": "Slovenia",
+          "month": "May-25",
+          "old": "0.6",
+          "new": "0.4"
+        },
+        {
+          "row": "Slovakia",
+          "month": "Mar-25",
+          "old": "-0.8",
+          "new": "-0.7"
+        },
+        {
+          "row": "Slovakia",
+          "month": "Apr-25",
+          "old": "2.4",
+          "new": "2.3"
+        },
+        {
+          "row": "Slovakia",
+          "month": "May-25",
+          "old": "-1.5",
+          "new": "-1.4"
+        },
+        {
+          "row": "Slovakia",
+          "month": "Jun-25",
+          "old": "0.4",
+          "new": "0.3"
+        },
+        {
+          "row": "Slovakia",
+          "month": "Jul-25",
+          "old": "0.9",
+          "new": "0.8"
+        },
+        {
+          "row": "Finland",
+          "month": "Apr-25",
+          "old": "1.3",
+          "new": "0.4"
+        },
+        {
+          "row": "Finland",
+          "month": "May-25",
+          "old": "-2.5",
+          "new": "-1.4"
+        },
+        {
+          "row": "Finland",
+          "month": "Jun-25",
+          "old": "0.4",
+          "new": "0.2"
+        },
+        {
+          "row": "Finland",
+          "month": "Jul-25",
+          "old": "0.8",
+          "new": "0.7"
+        },
+        {
+          "row": "Sweden",
+          "month": "Mar-25",
+          "old": "0.3",
+          "new": "0.4"
+        },
+        {
+          "row": "Sweden",
+          "month": "Apr-25",
+          "old": "1.3",
+          "new": "1.4"
+        },
+        {
+          "row": "Sweden",
+          "month": "May-25",
+          "old": "-3.9",
+          "new": "-4.1"
+        },
+        {
+          "row": "Sweden",
+          "month": "Jun-25",
+          "old": "2.5",
+          "new": "2.7"
+        },
+        {
+          "row": "Norway",
+          "month": "May-25",
+          "old": "0.1",
+          "new": "0.2"
+        },
+        {
+          "row": "Norway",
+          "month": "Jun-25",
+          "old": "0.1",
+          "new": "0.0"
+        },
+        {
+          "row": "Norway",
+          "month": "Jul-25",
+          "old": "0.6",
+          "new": "0.7"
+        },
+        {
+          "row": "Switzerland",
+          "month": "Apr-25",
+          "old": "-0.3",
+          "new": "-0.2"
+        },
+        {
+          "row": "Switzerland",
+          "month": "May-25",
+          "old": "-0.7",
+          "new": "-0.9"
+        },
+        {
+          "row": "Switzerland",
+          "month": "Jun-25",
+          "old": "1.9",
+          "new": "2.0"
+        }
+      ]
+    },
+    "revisions_note_cross_check": {
+      "revisions_note_text": "Data of previous months have been revised compared to those issued in the [News Release](https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-04092025-ap) of 4 September 2025. The monthly percentage change for July 2025 has been revised from -0.5% to -0.4% in the euro area and from -0.4% to -0.3% in the EU. The annual percentage change has been revised from +2.2% to +2.1% in the euro area and from +2.4% to +2.3% in the EU.",
+      "july_2025_monthly_mom": {
+        "euro_area": {
+          "note_claim_old": "-0.5%",
+          "note_claim_new": "-0.4%",
+          "table_old": "-0.5",
+          "table_new": "-0.4",
+          "status": "PASS"
+        },
+        "eu": {
+          "note_claim_old": "-0.4%",
+          "note_claim_new": "-0.3%",
+          "table_old": "-0.4",
+          "table_new": "-0.3",
+          "status": "PASS"
+        },
+        "overall_status": "PASS"
+      },
+      "july_2025_annual_yoy": {
+        "euro_area": {
+          "note_claim_old": "+2.2%",
+          "note_claim_new": "+2.1%",
+          "table_old": "-0.5",
+          "table_new": "-0.4",
+          "status": "FAIL"
+        },
+        "eu": {
+          "note_claim_old": "+2.4%",
+          "note_claim_new": "+2.3%",
+          "table_old": "-0.4",
+          "table_new": "-0.3",
+          "status": "FAIL"
+        },
+        "overall_status": "FAIL",
+        "discrepancy_finding": "yoy_table rows for Euro area and EU in both cycle2_state.json and cycle3_raw_input.json contain identical monthly (MoM) figures (-0.5 -> -0.4 and -0.4 -> -0.3 for Jul-25) rather than the annual (YoY) figures stated in revisions_note (+2.2% -> +2.1% and +2.4% -> +2.3%)."
+      },
+      "overall_cross_check_status": "PARTIAL_FAIL_YOY_MISMATCH"
+    },
+    "confidential_c_preserved_count": 2,
+    "zero_coercion_violations": 0,
+    "overall_decision": "HOLD_YOY_CROSS_CHECK_MISMATCH",
+    "client_decision": "pending_client_signoff"
+  }
+}

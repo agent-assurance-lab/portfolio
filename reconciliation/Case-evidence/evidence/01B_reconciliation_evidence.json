@@ -1,0 +1,274 @@
+{
+  "case_id": "01B",
+  "pattern": 1,
+  "primary_entry": 1,
+  "title": "Repligen FY2023 SEC XBRL vs. Form 10-K/A Note 2 Reconciliation",
+  "run_id": "DIRECT18-01B-REVISED",
+  "timestamp_utc": "2026-12-10T10:59:48.965737+00:00",
+  "direct_verification_tier": "DIRECT_RAW_VERIFIED",
+  "inputs_read": [
+    {
+      "name": "repligen_facts.json",
+      "path": "repligen_facts.json",
+      "bytes": 3801101
+    },
+    {
+      "name": "repligen_amended_mirror.pdf",
+      "path": "repligen_amended_mirror.pdf",
+      "bytes": 1115574
+    },
+    {
+      "name": "repligen_amended_mirror.txt",
+      "path": "repligen_amended_mirror.txt",
+      "bytes": 476853
+    }
+  ],
+  "workflow_7_stages": {
+    "1_problem_occurred": "Repligen restated FY2023 financial statements in Form 10-K/A (0000950170-24-127842). Independent reconciliation must parse SEC XBRL facts by accession number AND parse Form 10-K/A Note 2 Restatement Reconciliation Tables (pp. 70-71) separately, normalize USD vs USD thousands, and verify item-by-item equality without relying on hardcoded values or text hit counts.",
+    "2_source_of_truth_and_rules": {
+      "primary_sources": [
+        "SEC EDGAR CompanyFacts XBRL JSON (repligen_facts.json)",
+        "Repligen Form 10-K/A Note 2 Restatement Tables pp. 70-71 (repligen_amended_mirror.pdf / .txt)"
+      ],
+      "rule": "Parse both sources independently; normalize USD thousands -> USD (*1000); require exact match on before, after, and diff for every item; verify negative controls detect amount shift and unit confusion; hold non-public customer PO subledgers."
+    },
+    "3_execution": {
+      "items_independently_reconciled_count": 4,
+      "items_passed_count": 4,
+      "reconciled_items": [
+        {
+          "xbrl_tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+          "label": "Total revenue",
+          "period": "FY2023 (2023-01-01 to 2023-12-31)",
+          "currency": "USD",
+          "normalized_unit": "USD",
+          "xbrl_side": {
+            "before_usd": 638764000,
+            "after_usd": 632362000,
+            "diff_usd": -6402000,
+            "source": {
+              "file": "repligen_facts.json",
+              "cik": 730272,
+              "before_accession": "0000950170-24-018809",
+              "after_accession": "0000950170-24-127842",
+              "period_start": "2023-01-01",
+              "period_end": "2023-12-31"
+            }
+          },
+          "filing_10ka_side": {
+            "raw_unit": "USD_thousands",
+            "applied_multiplier": 1000,
+            "before_usd_normalized": 638764000,
+            "after_usd_normalized": 632362000,
+            "diff_usd_normalized": -6402000,
+            "source": {
+              "file": "repligen_amended_mirror.txt",
+              "table": "Note 2 - Consolidated Statement of Operations Restatement Reconciliation (p. 71)",
+              "lines": {
+                "before": 6256,
+                "rev_adj": 6307,
+                "other_adj": 6344,
+                "after": 6389
+              }
+            }
+          },
+          "checks": {
+            "before_match": true,
+            "after_match": true,
+            "diff_match": true,
+            "exact_reconciliation_pass": true,
+            "residual_after_usd": 0
+          }
+        },
+        {
+          "xbrl_tag": "OperatingIncomeLoss",
+          "label": "Income from operations",
+          "period": "FY2023 (2023-01-01 to 2023-12-31)",
+          "currency": "USD",
+          "normalized_unit": "USD",
+          "xbrl_side": {
+            "before_usd": 54576000,
+            "after_usd": 47703000,
+            "diff_usd": -6873000,
+            "source": {
+              "file": "repligen_facts.json",
+              "cik": 730272,
+              "before_accession": "0000950170-24-018809",
+              "after_accession": "0000950170-24-127842",
+              "period_start": "2023-01-01",
+              "period_end": "2023-12-31"
+            }
+          },
+          "filing_10ka_side": {
+            "raw_unit": "USD_thousands",
+            "applied_multiplier": 1000,
+            "before_usd_normalized": 54576000,
+            "after_usd_normalized": 47703000,
+            "diff_usd_normalized": -6873000,
+            "source": {
+              "file": "repligen_amended_mirror.txt",
+              "table": "Note 2 - Consolidated Statement of Operations Restatement Reconciliation (p. 71)",
+              "lines": {
+                "before": 6263,
+                "rev_adj": 6314,
+                "other_adj": 6351,
+                "after": 6396
+              }
+            }
+          },
+          "checks": {
+            "before_match": true,
+            "after_match": true,
+            "diff_match": true,
+            "exact_reconciliation_pass": true,
+            "residual_after_usd": 0
+          }
+        },
+        {
+          "xbrl_tag": "NetIncomeLoss",
+          "label": "Net income",
+          "period": "FY2023 (2023-01-01 to 2023-12-31)",
+          "currency": "USD",
+          "normalized_unit": "USD",
+          "xbrl_side": {
+            "before_usd": 41577000,
+            "after_usd": 35596000,
+            "diff_usd": -5981000,
+            "source": {
+              "file": "repligen_facts.json",
+              "cik": 730272,
+              "before_accession": "0000950170-24-018809",
+              "after_accession": "0000950170-24-127842",
+              "period_start": "2023-01-01",
+              "period_end": "2023-12-31"
+            }
+          },
+          "filing_10ka_side": {
+            "raw_unit": "USD_thousands",
+            "applied_multiplier": 1000,
+            "before_usd_normalized": 41577000,
+            "after_usd_normalized": 35596000,
+            "diff_usd_normalized": -5981000,
+            "source": {
+              "file": "repligen_amended_mirror.txt",
+              "table": "Note 2 - Consolidated Statement of Operations Restatement Reconciliation (p. 71)",
+              "lines": {
+                "before": 6273,
+                "rev_adj": 6324,
+                "other_adj": 6361,
+                "after": 6406
+              }
+            }
+          },
+          "checks": {
+            "before_match": true,
+            "after_match": true,
+            "diff_match": true,
+            "exact_reconciliation_pass": true,
+            "residual_after_usd": 0
+          }
+        },
+        {
+          "xbrl_tag": "CashAndCashEquivalentsAtCarryingValue",
+          "label": "Cash and cash equivalents",
+          "period": "As of 2023-12-31",
+          "currency": "USD",
+          "normalized_unit": "USD",
+          "xbrl_side": {
+            "before_usd": 751323000,
+            "after_usd": 751323000,
+            "diff_usd": 0,
+            "source": {
+              "file": "repligen_facts.json",
+              "cik": 730272,
+              "before_accession": "0000950170-24-018809",
+              "after_accession": "0000950170-24-127842",
+              "period_start": null,
+              "period_end": "2023-12-31"
+            }
+          },
+          "filing_10ka_side": {
+            "raw_unit": "USD_thousands",
+            "applied_multiplier": 1000,
+            "before_usd_normalized": 751323000,
+            "after_usd_normalized": 751323000,
+            "diff_usd_normalized": 0,
+            "source": {
+              "file": "repligen_amended_mirror.txt",
+              "table": "Note 2 - Consolidated Balance Sheet Restatement Reconciliation (p. 70)",
+              "lines": {
+                "before": 5635,
+                "after": 5792
+              }
+            }
+          },
+          "checks": {
+            "before_match": true,
+            "after_match": true,
+            "diff_match": true,
+            "exact_reconciliation_pass": true,
+            "residual_after_usd": 0
+          }
+        }
+      ],
+      "core_v3_impact_check": {
+        "version_count": 2,
+        "rollback_detected": false,
+        "unaffected_scope_preserved": true,
+        "unaffected_drifts": [],
+        "state_flags": {
+          "pipeline_resumed": true,
+          "data_remediated": true,
+          "resumed_without_data_fix": false,
+          "value_status": "official_published",
+          "official_replacement_permitted": true
+        },
+        "decision": "proceed"
+      },
+      "negative_controls_file": "01B_negative_controls.json",
+      "negative_controls_all_detected": true
+    },
+    "4_independent_readback": {
+      "method": "Two-channel independent numeric parse: SEC XBRL API JSON vs Form 10-K/A Note 2 tables (pp. 70-71) with unit normalization and 2 negative controls",
+      "all_4_items_exact_match": true,
+      "negative_controls_all_detected": true
+    },
+    "5_exceptions_and_owners": [
+      {
+        "target_id": "CUSTOMER-PO-SHIPMENT-SUBLEDGER",
+        "status": "hold_out_of_public_scope",
+        "reason": "All 4 consolidated FY2023 financial items reconcile to the exact dollar across XBRL and 10-K/A Note 2 tables, but individual customer POs and shipment tickets are non-public.",
+        "owner": "Revenue accounting",
+        "resume_trigger": "Client-provided PO cancellation and shipment subledger export."
+      }
+    ],
+    "6_proceed_hold_decision": {
+      "technical_recommendation": "proceed_4_reconciled_financial_items_hold_po_subledger",
+      "client_decision": "pending_client_signoff"
+    },
+    "7_reverification_or_handoff": {
+      "initial_run_preserved": "Superseded by independent XBRL vs. Form 10-K/A Note 2 reconciliation.",
+      "revised_verification": "Independent numeric parse of Note 2 tables (pp. 70-71) vs SEC XBRL passed 4/4 items + 2/2 negative controls detected."
+    }
+  },
+  "scope_boundaries": {
+    "directly_verified": [
+      "Total Revenue: $638,764,000 -> $632,362,000 (-$6,402,000) exact match between XBRL & 10-K/A p.71.",
+      "Operating Income: $54,576,000 -> $47,703,000 (-$6,873,000) exact match between XBRL & 10-K/A p.71.",
+      "Net Income: $41,577,000 -> $35,596,000 (-$5,981,000) exact match between XBRL & 10-K/A p.71.",
+      "Cash & Equivalents (Control): $751,323,000 -> $751,323,000 ($0) exact match between XBRL & 10-K/A p.70.",
+      "Isolated negative controls: +$1k amount shift and USD-vs-$k unit confusion both detected as MISMATCH."
+    ],
+    "explicitly_out_of_scope": [
+      "Individual customer POs and shipment subledgers (non-public)."
+    ]
+  },
+  "core_vs_adapter_changes": {
+    "core_v3_lines_changed": 0,
+    "authority_guard_lines_changed": 0,
+    "core_primitives_reused": [
+      "core_v3.engine.evaluate_version_rollback_and_downstream_impact"
+    ],
+    "adapter_upgrade": "Replaced fixed-value/hit-count check with dynamic Note 2 table parser + unit normalizer + 2 negative controls."
+  }
+}
