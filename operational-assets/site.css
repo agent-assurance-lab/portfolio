@@ -44,6 +44,7 @@ footer{padding-block:1.8rem;border-top:1px solid #777}
 @media(max-width:700px){
   .case-list,.case-summary{grid-template-columns:1fr}
   .mast{padding-block:.85rem}
+  .case-nav{padding-block:.75rem}
   .case-link{padding-block:.75rem}
   .brand{font-size:.77rem;letter-spacing:.1em;white-space:nowrap;gap:.45rem}
   .brand img{width:1.85rem;height:1.85rem}
